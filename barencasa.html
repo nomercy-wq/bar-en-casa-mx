@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Carrera Tellez Lysander">
+    <meta name="copyright" content="© 2026 Carrera Tellez Lysander. Todos los derechos reservados.">
+    <title>Coctelería en Tus Manos — Bar en Casa MX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ═══════════════════════════════════
+           VARIABLES SPEAKEASY
+        ═══════════════════════════════════ */
+        :root {
+            --void:          #06060c;
+            --abyss:         #0a0a14;
+            --deep:          #0e0e1c;
+            --panel:         #111120;
+            --card:          #0c0c18;
+            --card-hover:    #111128;
+
+            --crimson-dark:  #5C0A12;
+            --crimson:       #8B1520;
+            --crimson-mid:   #A81C2A;
+            --crimson-light: #C4273A;
+
+            --gold-dim:      #5C3D14;
+            --gold:          #B8934A;
+            --gold-mid:      #C8A55A;
+            --gold-bright:   #DDB96E;
+
+            --cream:         #E0D2B8;
+            --parchment:     #B8AA90;
+            --shadow-text:   #6E6050;
+            --muted:         #4A4035;
+
+            --glow-gold:     rgba(184, 147, 74, 0.12);
+            --glow-crimson:  rgba(139, 21, 32, 0.18);
+        }
+
+        /* ═══════════════════════════════════
+           RESET & BASE
+        ═══════════════════════════════════ */
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--void);
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 0L48 24L24 48L0 24Z' fill='none' stroke='rgba(184,147,74,0.038)' stroke-width='0.7'/%3E%3Ccircle cx='24' cy='24' r='1.2' fill='rgba(184,147,74,0.04)'/%3E%3C/svg%3E"),
+                radial-gradient(ellipse 90% 60% at 50% 0%, rgba(139,21,32,0.12) 0%, transparent 55%);
+            color: var(--cream);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E");
+            background-size: 300px 300px;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: overlay;
+        }
+
+        /* ═══════════════════════════════════
+           BORDE SUPERIOR
+        ═══════════════════════════════════ */
+        .border-corona {
+            height: 3px;
+            background: linear-gradient(90deg,
+                var(--void),
+                var(--crimson-dark) 18%,
+                var(--gold)         50%,
+                var(--crimson-dark) 82%,
+                var(--void)
+            );
+        }
+
+        /* ═══════════════════════════════════
+           MASTHEAD
+        ═══════════════════════════════════ */
+        .masthead {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 18px 24px;
+            background: var(--abyss);
+            border-bottom: 1px solid rgba(184,147,74,0.1);
+        }
+
+        .masthead-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dim));
+        }
+
+        .masthead-line.r {
+            background: linear-gradient(90deg, var(--gold-dim), transparent);
+        }
+
+        .masthead-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.62rem;
+            color: var(--gold);
+            letter-spacing: 0.55em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .masthead-gem {
+            color: var(--crimson-mid);
+            font-size: 0.7rem;
+        }
+
+        /* ═══════════════════════════════════
+           BANNER
+        ═══════════════════════════════════ */
+        .banner-wrap {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 490px;
+            object-fit: cover;
+            display: block;
+            filter: sepia(0.45) saturate(0.6) brightness(0.36) contrast(1.2);
+        }
+
+        .banner-veil {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to bottom,
+                    rgba(6,6,12,0.35)  0%,
+                    rgba(6,6,12,0.0)   35%,
+                    rgba(6,6,12,0.0)   55%,
+                    rgba(6,6,12,0.92) 100%
+                ),
+                linear-gradient(to right,
+                    rgba(6,6,12,0.4) 0%,
+                    transparent       20%,
+                    transparent       80%,
+                    rgba(6,6,12,0.4) 100%
+                );
+        }
+
+        .banner-content {
+            position: absolute;
+            bottom: 44px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            width: 100%;
+            animation: fadeUp 1.2s ease 0.1s both;
+        }
+
+        .banner-kicker {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--gold);
+            letter-spacing: 0.65em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 14px;
+            opacity: 0.85;
+            padding-left: 0.65em;
+        }
+
+        .banner-ornament-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .banner-ornament-line span { color: var(--gold); font-size: 1.1rem; }
+
+        .bor-line {
+            width: 90px; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(184,147,74,0.6));
+        }
+
+        .bor-line.r { background: linear-gradient(90deg, rgba(184,147,74,0.6), transparent); }
+
+        /* ═══════════════════════════════════
+           TÍTULO PRINCIPAL
+        ═══════════════════════════════════ */
+        .titulo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            padding: 68px 24px 52px;
+            animation: fadeUp 0.9s ease 0.2s both;
+        }
+
+        .titulo-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .titulo-eyebrow {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--crimson-light);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 22px;
+            padding-left: 0.5em;
+        }
+
+        .titulo-h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-weight: 700;
+            font-size: clamp(1.3rem, 3.2vw, 2.55rem);
+            color: var(--cream);
+            letter-spacing: 0.025em;
+            line-height: 1.38;
+            text-align: center;
+            text-shadow: 0 0 80px rgba(184,147,74,0.18), 0 2px 12px rgba(0,0,0,0.95);
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto 26px;
+        }
+
+        .titulo-h1 em {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        /* ═══════════════════════════════════
+           CTA BUTTON
+        ═══════════════════════════════════ */
+        .cta-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 24px 52px;
+            animation: fadeUp 0.9s ease 0.45s both;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--void);
+            background: linear-gradient(135deg, var(--gold-dim) 0%, var(--gold) 50%, var(--gold-mid) 100%);
+            padding: 18px 56px;
+            text-decoration: none;
+            transition: all 0.35s ease;
+            box-shadow: 0 4px 28px rgba(184,147,74,0.28), inset 0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold-mid), var(--gold-bright));
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .cta-btn:hover::before { opacity: 1; }
+
+        .cta-btn:hover {
+            box-shadow: 0 10px 44px rgba(184,147,74,0.45);
+            transform: translateY(-3px);
+        }
+
+        .cta-btn span { position: relative; z-index: 1; }
+
+        .cta-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--parchment);
+            margin-top: 14px;
+            letter-spacing: 0.12em;
+            opacity: 0.8;
+        }
+
+        /* ═══════════════════════════════════
+           DIVISOR ORNAMENTAL SVG
+        ═══════════════════════════════════ */
+        .ornamental-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+            margin: 38px auto;
+            max-width: 760px;
+            width: 100%;
+            gap: 0;
+        }
+
+        .titulo-section .ornamental-divider {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .ornamental-divider svg { display: block; width: 100%; }
+
+        /* ═══════════════════════════════════
+           GALERÍA
+        ═══════════════════════════════════ */
+        .gallery-section {
+            max-width: 1060px;
+            margin: 0 auto 16px;
+            padding: 0 24px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        /* ═══════════════════════════════════
+           COCKTAIL CARD
+        ═══════════════════════════════════ */
+        .car-card {
+            background: var(--card);
+            border: 1px solid rgba(184,147,74,0.1);
+            position: relative;
+            transition:
+                border-color 0.45s ease,
+                box-shadow   0.45s ease,
+                transform    0.45s ease,
+                background   0.45s ease;
+            overflow: hidden;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .car-card:nth-child(1) { animation-delay: 0.15s; }
+        .car-card:nth-child(2) { animation-delay: 0.28s; }
+        .car-card:nth-child(3) { animation-delay: 0.41s; }
+
+        .card-topline {
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent,
+                var(--gold-dim) 25%,
+                var(--gold)     50%,
+                var(--gold-dim) 75%,
+                transparent
+            );
+        }
+
+        .cc { position: absolute; width: 13px; height: 13px; border-color: var(--gold-dim); border-style: solid; z-index: 3; transition: border-color 0.4s; pointer-events: none; }
+        .cc.tl { top: -1px;  left: -1px;  border-width: 1.5px 0 0 1.5px; }
+        .cc.tr { top: -1px;  right: -1px; border-width: 1.5px 1.5px 0 0; }
+        .cc.bl { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; }
+        .cc.br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
+
+        .car-card:hover {
+            border-color: rgba(184,147,74,0.32);
+            background: var(--card-hover);
+            box-shadow:
+                0 16px 60px rgba(0,0,0,0.75),
+                0 0 40px var(--glow-gold),
+                inset 0 0 30px rgba(184,147,74,0.02);
+            transform: translateY(-5px);
+        }
+
+        .car-card:hover .cc { border-color: var(--gold); }
+
+        .car-img {
+            width: 100%;
+            height: 196px;
+            object-fit: cover;
+            display: block;
+            filter: sepia(0.3) saturate(0.7) brightness(0.58) contrast(1.1);
+            transition: filter 0.5s ease;
+        }
+
+        .car-card:hover .car-img {
+            filter: sepia(0.12) saturate(0.88) brightness(0.72) contrast(1.05);
+        }
+
+        .car-info {
+            padding: 15px 18px 20px;
+            border-top: 1px solid rgba(184,147,74,0.08);
+        }
+
+        .car-epoch {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.55rem;
+            color: var(--gold);
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        .car-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            color: var(--parchment);
+            line-height: 1.55;
+        }
+
+        /* ═══════════════════════════════════
+           FICHAS DE RECETA
+        ═══════════════════════════════════ */
+        .informe-section {
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .informe-row {
+            display: flex;
+            align-items: stretch;
+            gap: 30px;
+            background-color: #0b0c10;
+            border: 1px solid #3a3225;
+            padding: 20px;
+        }
+
+        .informe-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .informe-img, .informe-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .informe-img {
+            position: relative;
+            min-height: 260px;
+            overflow: hidden;
+        }
+
+        .informe-img img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: 1px solid #8b7355;
+            object-fit: cover;
+            object-position: center;
+            filter: contrast(1.1) brightness(0.85);
+        }
+
+        .informe-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .informe-title {
+            color: #c5a059;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .informe-datos {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 15px 0;
+            color: #a0a0a0;
+            font-size: 0.95rem;
+        }
+
+        .informe-datos li {
+            margin-bottom: 8px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 4px;
+        }
+
+        .informe-datos strong {
+            color: #c5a059;
+        }
+
+        .informe-desc {
+            color: #d1d1d1;
+            line-height: 1.6;
+            font-size: 1rem;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* ═══════════════════════════════════
+           MARQUESINA
+        ═══════════════════════════════════ */
+        .marquee-wrap {
+            position: relative;
+            margin: 52px 0;
+            overflow: hidden;
+            border-top:    1px solid var(--crimson-dark);
+            border-bottom: 1px solid var(--crimson-dark);
+            background: linear-gradient(90deg,
+                var(--void),
+                var(--abyss) 30%,
+                var(--panel) 50%,
+                var(--abyss) 70%,
+                var(--void)
+            );
+        }
+
+        .marquee-wrap::before,
+        .marquee-wrap::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 160px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .marquee-wrap::before { left: 0;  background: linear-gradient(90deg, var(--void), transparent); }
+        .marquee-wrap::after  { right: 0; background: linear-gradient(90deg, transparent, var(--void)); }
+
+        .marquee-inner {
+            padding: 22px 0;
+        }
+
+        .marquee-inner marquee {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.05rem;
+            color: var(--gold);
+            letter-spacing: 0.18em;
+        }
+
+        /* ═══════════════════════════════════
+           PANEL FINAL
+        ═══════════════════════════════════ */
+        .panel-section {
+            max-width: 1060px;
+            margin: 12px auto 84px;
+            padding: 0 24px;
+        }
+
+        .panel-inner {
+            max-height: 480px;
+            overflow: hidden;
+            display: flex;
+            align-items: stretch;
+            border: 1px solid rgba(184,147,74,0.13);
+            background: var(--panel);
+            position: relative;
+        }
+
+        .panel-inner .cc { width: 18px; height: 18px; }
+
+        .panel-video-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            border-right: 1px solid rgba(184,147,74,0.1);
+        }
+
+        .panel-col-label {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.6rem;
+            color: var(--gold-dim);
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(184,147,74,0.1);
+            flex-shrink: 0;
+        }
+
+        .panel-video-col video {
+            width: 100%;
+            max-height: 400px;
+            display: block;
+            border: 1px solid rgba(184,147,74,0.14);
+            background: #000;
+            object-fit: contain;
+        }
+
+        /* Imagen del ebook cuando no hay video */
+        .panel-ebook-img {
+            width: 100%;
+            flex: 1;
+            object-fit: contain;
+            display: block;
+            border: 1px solid rgba(184,147,74,0.14);
+            background: #000;
+            filter: brightness(0.9) contrast(1.05);
+        }
+
+        .panel-text-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-height: 480px;
+            padding: 30px 22px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .panel-text-col .panel-col-label {
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .panel-text-body {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .panel-text-marquee {
+            flex-grow: 1;
+            display: flex;
+            padding: 10px 0;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .panel-text-col marquee {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.06rem;
+            color: var(--parchment);
+            line-height: 1.95;
+        }
+
+        .marquee-expandido {
+            height: 100%;
+            margin: 0;
+            display: block;
+        }
+
+        .panel-carousel {
+            margin-top: auto;
+            flex-shrink: 0;
+            border-top: 1px solid rgba(184,147,74,0.12);
+            padding-top: 10px;
+        }
+
+        .panel-carousel-label {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.52rem;
+            color: var(--gold-dim);
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .carousel-wrap {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(184,147,74,0.16);
+            background: rgba(0, 0, 0, 0.35);
+            padding: 6px 0;
+        }
+
+        .carousel-wrap::before,
+        .carousel-wrap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 28px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .carousel-wrap::before {
+            left: 0;
+            background: linear-gradient(90deg, var(--panel), transparent);
+        }
+
+        .carousel-wrap::after {
+            right: 0;
+            background: linear-gradient(90deg, transparent, var(--panel));
+        }
+
+        .carousel-wrap marquee {
+            display: block;
+            line-height: 0;
+        }
+
+        .carousel-wrap img {
+            width: 108px;
+            height: 68px;
+            object-fit: cover;
+            border: 1px solid rgba(184,147,74,0.22);
+            filter: sepia(0.3) saturate(0.7) brightness(0.58) contrast(1.08);
+            vertical-align: middle;
+            margin: 0;
+        }
+
+        /* ═══════════════════════════════════
+           BORDE INFERIOR
+        ═══════════════════════════════════ */
+        .border-base {
+            height: 3px;
+            background: linear-gradient(90deg,
+                var(--void),
+                var(--gold-dim)   25%,
+                var(--gold)       50%,
+                var(--gold-dim)   75%,
+                var(--void)
+            );
+            margin-top: 0;
+        }
+
+        /* ═══════════════════════════════════
+           PIE DE PÁGINA
+        ═══════════════════════════════════ */
+        .site-footer {
+            background: var(--abyss);
+            border-top: 1px solid rgba(184,147,74,0.1);
+            padding: 52px 24px 44px;
+            text-align: center;
+            animation: fadeUp 0.7s ease 0.2s both;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 680px;
+            margin: 0 auto;
+            gap: 22px;
+        }
+
+        .footer-gem {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.75rem;
+            color: var(--crimson-mid);
+            letter-spacing: 0.4em;
+        }
+
+        .footer-autor {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(0.85rem, 2vw, 1.05rem);
+            color: var(--gold);
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            line-height: 1.6;
+        }
+
+        .footer-derechos {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--parchment);
+            line-height: 1.85;
+            max-width: 540px;
+        }
+
+        .footer-derechos strong {
+            color: var(--cream);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        .footer-copy { color: var(--gold-bright); font-style: normal; }
+
+        .footer-year {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.58rem;
+            color: var(--shadow-text);
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px 18px;
+        }
+
+        .footer-link {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--gold-mid);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover { color: var(--gold-bright); }
+
+        .footer-contact-sep { color: var(--crimson-mid); font-size: 0.65rem; }
+
+        /* ═══════════════════════════════════
+           ANIMACIONES
+        ═══════════════════════════════════ */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0);    }
+        }
+
+        .banner-content  { animation: fadeUp 1.2s ease 0.1s both; }
+        .titulo-section  { animation: fadeUp 0.85s ease 0.25s both; }
+        .gallery-section { animation: fadeUp 0.7s  ease 0.4s  both; }
+        .panel-section   { animation: fadeUp 0.7s  ease 0.3s  both; }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px;
+            padding: 0; margin: -1px; overflow: hidden;
+            clip: rect(0,0,0,0); border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ BORDE CORONA SUPERIOR ═══ -->
+    <div class="border-corona"></div>
+
+    <!-- ═══ MASTHEAD ═══ -->
+    <div class="masthead">
+        <div class="masthead-line"></div>
+        <span class="masthead-gem">✦</span>
+        <span class="masthead-title">Bar en Casa MX</span>
+        <span class="masthead-gem">✦</span>
+        <div class="masthead-line r"></div>
+    </div>
+
+    <!-- ═══ BANNER ═══ -->
+    <div class="banner-wrap">
+        <img class="banner-img"
+             src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1200&auto=format&fit=crop&q=80"
+             alt="Bar en Casa MX — Arte de la Coctelería">
+        <div class="banner-veil"></div>
+        <div class="banner-content">
+            <span class="banner-kicker">✦ El Arte de la Coctelería ✦</span>
+            <div class="banner-ornament-line">
+                <div class="bor-line"></div>
+                <span>⬥</span>
+                <div class="bor-line r"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ TÍTULO PRINCIPAL ═══ -->
+    <section class="titulo-section">
+        <div class="titulo-inner">
+            <span class="titulo-eyebrow">— Recetas · Técnica · Pasión —</span>
+
+            <div class="ornamental-divider" style="margin-top:0; margin-bottom:26px;">
+                <svg viewBox="0 0 500 18" fill="none" xmlns="http://www.w3.org/2000/svg" height="18">
+                    <line x1="0" y1="9" x2="195" y2="9" stroke="rgba(184,147,74,0.2)" stroke-width="0.8"/>
+                    <polygon points="208,1 218,9 208,17 198,9" fill="none" stroke="rgba(184,147,74,0.5)" stroke-width="1"/>
+                    <circle cx="250" cy="9" r="3.5" fill="rgba(184,147,74,0.75)"/>
+                    <polygon points="292,1 302,9 292,17 282,9" fill="none" stroke="rgba(184,147,74,0.5)" stroke-width="1"/>
+                    <line x1="305" y1="9" x2="500" y2="9" stroke="rgba(184,147,74,0.2)" stroke-width="0.8"/>
+                </svg>
+            </div>
+
+            <h1 class="titulo-h1">
+                Coctelería en Tus Manos<br>
+                <em>+150 Recetas para el</em><br>
+                Bar de tu Hogar
+            </h1>
+
+            <div class="ornamental-divider" style="margin-top:26px; margin-bottom:0;">
+                <svg viewBox="0 0 500 18" fill="none" xmlns="http://www.w3.org/2000/svg" height="18">
+                    <line x1="0" y1="9" x2="195" y2="9" stroke="rgba(184,147,74,0.2)" stroke-width="0.8"/>
+                    <polygon points="208,1 218,9 208,17 198,9" fill="none" stroke="rgba(184,147,74,0.5)" stroke-width="1"/>
+                    <circle cx="250" cy="9" r="3.5" fill="rgba(184,147,74,0.75)"/>
+                    <polygon points="292,1 302,9 292,17 282,9" fill="none" stroke="rgba(184,147,74,0.5)" stroke-width="1"/>
+                    <line x1="305" y1="9" x2="500" y2="9" stroke="rgba(184,147,74,0.2)" stroke-width="0.8"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CTA PRINCIPAL ═══ -->
+    <div class="cta-section">
+        <a class="cta-btn"
+           href="https://go.hotmart.com/F106167610U?dp=1"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span>✦ &nbsp; Descargar la Guía Completa &nbsp; ✦</span>
+        </a>
+        <span class="cta-sub">Acceso inmediato · Formato digital · $14.99 USD</span>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         GALERÍA — FILA 1
+    ═══════════════════════════════════ -->
+    <section class="gallery-section">
+        <div class="gallery-grid">
+
+            <article class="car-card">
+                <div class="cc tl"></div><div class="cc tr"></div>
+                <div class="cc bl"></div><div class="cc br"></div>
+                <div class="card-topline"></div>
+                <img class="car-img"
+                     src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&auto=format&fit=crop&q=75"
+                     alt="Cócteles clásicos sobre barra de bar">
+                <div class="car-info">
+                    <span class="car-epoch">· Clásicos del Mundo ·</span>
+                    <p class="car-desc">La Margarita perfectamente helada, símbolo del mestizaje líquido entre el agave y el cítrico fresco.</p>
+                </div>
+            </article>
+
+            <article class="car-card">
+                <div class="cc tl"></div><div class="cc tr"></div>
+                <div class="cc bl"></div><div class="cc br"></div>
+                <div class="card-topline"></div>
+                <img class="car-img"
+                     src="https://images.unsplash.com/photo-1582106245687-cbb466a9f07f?w=400&auto=format&fit=crop&q=75"
+                     alt="Mojito cubano con menta fresca">
+                <div class="car-info">
+                    <span class="car-epoch">· Frescura Tropical ·</span>
+                    <p class="car-desc">El Mojito, destilado de La Habana que conquista paladares con menta, ron y soda burbujeante.</p>
+                </div>
+            </article>
+
+            <article class="car-card">
+                <div class="cc tl"></div><div class="cc tr"></div>
+                <div class="cc bl"></div><div class="cc br"></div>
+                <div class="card-topline"></div>
+                <img class="car-img"
+                     src="https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=400&auto=format&fit=crop&q=75"
+                     alt="Negroni elegante en copa de cristal">
+                <div class="car-info">
+                    <span class="car-epoch">· Elegancia en Copa ·</span>
+                    <p class="car-desc">El Negroni, triángulo perfecto de gin, vermú y Campari que define el refinamiento en cada sorbo.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Divisor central con texto -->
+    <div class="ornamental-divider">
+        <svg viewBox="0 0 600 24" fill="none" xmlns="http://www.w3.org/2000/svg" height="24">
+            <line x1="0" y1="12" x2="185" y2="12" stroke="rgba(184,147,74,0.18)" stroke-width="0.8"/>
+            <polygon points="198,3  210,12 198,21 186,12" fill="none" stroke="rgba(184,147,74,0.45)" stroke-width="1"/>
+            <text x="300" y="16.5" font-family="'Cinzel Decorative', serif" font-size="7"
+                  fill="rgba(184,147,74,0.55)" text-anchor="middle" letter-spacing="5">ARTE DE LA COCTELERÍA</text>
+            <polygon points="402,3 414,12 402,21 390,12" fill="none" stroke="rgba(184,147,74,0.45)" stroke-width="1"/>
+            <line x1="415" y1="12" x2="600" y2="12" stroke="rgba(184,147,74,0.18)" stroke-width="0.8"/>
+        </svg>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         GALERÍA — FILA 2
+    ═══════════════════════════════════ -->
+    <section class="gallery-section">
+        <div class="gallery-grid">
+
+            <article class="car-card">
+                <div class="cc tl"></div><div class="cc tr"></div>
+                <div class="cc bl"></div><div class="cc br"></div>
+                <div class="card-topline"></div>
+                <img class="car-img"
+                     src="https://images.unsplash.com/photo-1560512823-829485b8bf24?w=400&auto=format&fit=crop&q=75"
+                     alt="Aperol Spritz vibrante">
+                <div class="car-info">
+                    <span class="car-epoch">· Burbujas de Otoño ·</span>
+                    <p class="car-desc">El Aperol Spritz, una puesta de sol líquida sobre hielo: aromática, vibrante y de preparación effortless.</p>
+                </div>
+            </article>
+
+            <article class="car-card">
+                <div class="cc tl"></div><div class="cc tr"></div>
+                <div class="cc bl"></div><div class="cc br"></div>
+                <div class="card-topline"></div>
+                <img class="car-img"
+                     src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&auto=format&fit=crop&q=75"
+                     alt="Old Fashioned whisky con naranja">
+                <div class="car-info">
+                    <span class="car-epoch">· Whisky y Tradición ·</span>
+                    <p class="car-desc">El Old Fashioned, un ritual de elegancia que mezcla bourbon, azúcar y bitters con maestría centenaria.</p>
+                </div>
+            </article>
+
+            <article class="car-card">
+                <div class="cc tl"></div><div class="cc tr"></div>
+                <div class="cc bl"></div><div class="cc br"></div>
+                <div class="card-topline"></div>
+                <img class="car-img"
+                     src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&auto=format&fit=crop&q=75"
+                     alt="Moscow Mule en taza de cobre">
+                <div class="car-info">
+                    <span class="car-epoch">· Cobre y Jengibre ·</span>
+                    <p class="car-desc">El Moscow Mule, servido en su taza de cobre icónica: vodka, lima y la mordida fresca del jengibre.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ═══ FICHAS DE RECETA ═══ -->
+    <div class="informe-section">
+
+        <div class="informe-row">
+            <div class="informe-img">
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&auto=format&fit=crop&q=80"
+                     alt="Margarita Clásica con sal y limón">
+            </div>
+            <div class="informe-text">
+                <h3 class="informe-title">✦ &nbsp; Margarita Clásica</h3>
+                <ul class="informe-datos">
+                    <li><strong>Base:</strong> Tequila blanco o reposado</li>
+                    <li><strong>Cítrico:</strong> Jugo de limón fresco</li>
+                    <li><strong>Licor:</strong> Cointreau o Triple Sec</li>
+                    <li><strong>Acabado:</strong> Sal gruesa en el borde</li>
+                    <li><strong>Dificultad:</strong> Principiante</li>
+                </ul>
+                <p class="informe-desc">
+                    El cóctel mexicano por excelencia. Con la guía completa aprenderás las proporciones exactas para lograr el equilibrio perfecto entre el agave del tequila, la acidez del limón y la dulzura del triple sec — sin necesidad de experiencia previa como bartender.
+                </p>
+            </div>
+        </div>
+
+        <div class="informe-row reverse">
+            <div class="informe-img">
+                <img src="https://images.unsplash.com/photo-1609951651556-5334e2706168?w=800&auto=format&fit=crop&q=80"
+                     alt="Mojito cubano con menta abundante">
+            </div>
+            <div class="informe-text">
+                <h3 class="informe-title">✦ &nbsp; Mojito Cubano</h3>
+                <ul class="informe-datos">
+                    <li><strong>Base:</strong> Ron blanco</li>
+                    <li><strong>Hierba:</strong> Menta fresca en abundancia</li>
+                    <li><strong>Cítrico:</strong> Limón verde exprimido</li>
+                    <li><strong>Dulce:</strong> Azúcar blanca o jarabe</li>
+                    <li><strong>Dificultad:</strong> Principiante</li>
+                </ul>
+                <p class="informe-desc">
+                    La refrescante joya caribeña que enamora en cualquier reunión. La guía detalla el secreto del muddling correcto de la menta para liberar sus aceites esenciales sin amargarla — el error más común que arruina este cóctel en casa.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ═══ MARQUESINA ═══ -->
+    <div class="marquee-wrap">
+        <div class="marquee-inner">
+            <marquee scrollamount="5">
+                ✦ &nbsp;&nbsp; +150 Recetas de Coctelería Profesional &nbsp;&nbsp; ✦ &nbsp;&nbsp; Sin Experiencia Previa · Sin Cursos Caros &nbsp;&nbsp; ✦ &nbsp;&nbsp; Desde Clásicos hasta Cócteles de Autor &nbsp;&nbsp; ✦ &nbsp;&nbsp; Sorprende en tu Próxima Reunión &nbsp;&nbsp; ✦ &nbsp;&nbsp; El Arte del Bar en la Comodidad de tu Hogar &nbsp;&nbsp; ✦ &nbsp;&nbsp; Descarga Inmediata · Acceso de Por Vida &nbsp;&nbsp;
+            </marquee>
+        </div>
+    </div>
+
+    <!-- ═══ PANEL — EBOOK + DESCRIPCIÓN ═══ -->
+    <div class="panel-section">
+        <div class="panel-inner">
+            <div class="cc tl" style="width:18px;height:18px;"></div>
+            <div class="cc tr" style="width:18px;height:18px;"></div>
+            <div class="cc bl" style="width:18px;height:18px;"></div>
+            <div class="cc br" style="width:18px;height:18px;"></div>
+
+            <div class="panel-video-col">
+                <span class="panel-col-label">✦ &nbsp; Coctelería en Tus Manos · Guía Completa</span>
+                <!-- Reemplaza "videoplayback.mp4" con tu video promocional si tienes uno -->
+                <!-- Si no tienes video, puedes usar una imagen del ebook así: -->
+                <!-- <img class="panel-ebook-img" src="URL_DE_TU_IMAGEN_EBOOK" alt="Coctelería en Tus Manos Ebook"> -->
+                <video src="videoplayback.mp4" controls></video>
+            </div>
+
+            <div class="panel-text-col">
+                <span class="panel-col-label">✦ &nbsp; Lo Que Encontrarás Adentro</span>
+                <div class="panel-text-body">
+
+                    <div class="panel-text-marquee">
+                        <marquee direction="up" scrollamount="2" class="marquee-expandido">
+                            <span style="font-size:1.06rem;">
+                                Más de 150 recetas de coctelería organizadas por nivel, ocasión e ingrediente principal.<br><br>
+                                Desde los grandes clásicos internacionales — Margarita, Mojito, Negroni, Old Fashioned, Cosmopolitan — hasta cócteles de autor que sorprenderán a cualquier invitado.<br><br>
+                                Cada receta incluye ingredientes exactos, proporciones en medidas estándar y el paso a paso ilustrado para que no quede ninguna duda.<br><br>
+                                Aprenderás las técnicas fundamentales: shaking, stirring, muddling, el flambeado, cómo preparar jarabes caseros y cómo garnish como un profesional.<br><br>
+                                Sin necesidad de comprar equipos caros. La guía te enseña con lo que ya tienes en casa o lo que consigues en cualquier supermercado.<br><br>
+                                Una sección especial dedicada a cócteles sin alcohol — mocktails elegantes y creativos para que nadie se quede sin su bebida especial.<br><br>
+                                Maridajes y sugerencias de presentación para cada cóctel según la ocasión: cena romántica, reunión con amigos, celebración, o simplemente una noche relajada.<br><br>
+                                Acceso digital inmediato. Sin esperas. Sin envíos.<br><br>
+                                ✦ &nbsp; Tu bar en casa comienza hoy &nbsp; ✦
+                            </span>
+                        </marquee>
+                    </div>
+
+                    <div class="panel-carousel">
+                        <span class="panel-carousel-label">✦ &nbsp; Una Muestra de la Colección &nbsp; ✦</span>
+                        <div class="carousel-wrap">
+                            <marquee direction="right" scrollamount="3">
+                                <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=220&auto=format&fit=crop&q=75" alt="Cócteles clásicos">
+                                <img src="https://images.unsplash.com/photo-1582106245687-cbb466a9f07f?w=220&auto=format&fit=crop&q=75" alt="Mojito fresco">
+                                <img src="https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=220&auto=format&fit=crop&q=75" alt="Negroni elegante">
+                                <img src="https://images.unsplash.com/photo-1560512823-829485b8bf24?w=220&auto=format&fit=crop&q=75" alt="Aperol Spritz">
+                                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=220&auto=format&fit=crop&q=75" alt="Old Fashioned">
+                                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=220&auto=format&fit=crop&q=75" alt="Cócteles variados">
+                                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=220&auto=format&fit=crop&q=75" alt="Margarita clásica">
+                                <img src="https://images.unsplash.com/photo-1609951651556-5334e2706168?w=220&auto=format&fit=crop&q=75" alt="Mojito cubano">
+                                <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=220&auto=format&fit=crop&q=75" alt="Cócteles clásicos">
+                                <img src="https://images.unsplash.com/photo-1582106245687-cbb466a9f07f?w=220&auto=format&fit=crop&q=75" alt="Mojito fresco">
+                                <img src="https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=220&auto=format&fit=crop&q=75" alt="Negroni elegante">
+                                <img src="https://images.unsplash.com/photo-1560512823-829485b8bf24?w=220&auto=format&fit=crop&q=75" alt="Aperol Spritz">
+                            </marquee>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ PIE DE PÁGINA ═══ -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span class="footer-gem">✦ &nbsp; ✦ &nbsp; ✦</span>
+
+            <div class="ornamental-divider" style="margin:0;">
+                <svg viewBox="0 0 500 18" fill="none" xmlns="http://www.w3.org/2000/svg" height="18">
+                    <line x1="0" y1="9" x2="195" y2="9" stroke="rgba(184,147,74,0.2)" stroke-width="0.8"/>
+                    <polygon points="208,1 218,9 208,17 198,9" fill="none" stroke="rgba(184,147,74,0.5)" stroke-width="1"/>
+                    <circle cx="250" cy="9" r="3.5" fill="rgba(184,147,74,0.75)"/>
+                    <polygon points="292,1 302,9 292,17 282,9" fill="none" stroke="rgba(184,147,74,0.5)" stroke-width="1"/>
+                    <line x1="305" y1="9" x2="500" y2="9" stroke="rgba(184,147,74,0.2)" stroke-width="0.8"/>
+                </svg>
+            </div>
+
+            <p class="footer-autor">Bar en Casa MX — Carrera Tellez Lysander</p>
+
+            <p class="footer-derechos">
+                <span class="footer-copy">&copy;</span> 2026 <strong>Carrera Tellez Lysander</strong>. Todos los derechos reservados.<br>
+                Este sitio web, incluyendo textos, imágenes y diseño, es propiedad intelectual de su autor.<br>
+                Prohibida su reproducción total o parcial sin autorización previa por escrito.
+            </p>
+
+            <div class="footer-contact">
+                <a href="https://instagram.com/barencasa.mx" class="footer-link" target="_blank" rel="noopener noreferrer">
+                    Instagram · @barencasa.mx
+                </a>
+                <span class="footer-contact-sep">✦</span>
+                <a href="mailto:carreralysander@gmail.com" class="footer-link">
+                    carreralysander@gmail.com
+                </a>
+                <span class="footer-contact-sep">✦</span>
+                <a href="https://go.hotmart.com/F106167610U?dp=1" class="footer-link" target="_blank" rel="noopener noreferrer">
+                    Obtener la Guía
+                </a>
+            </div>
+
+            <span class="footer-year">Coctelería · Arte · Pasión · México 2026</span>
+
+            <div class="ornamental-divider" style="margin:0;">
+                <svg viewBox="0 0 500 18" fill="none" xmlns="http://www.w3.org/2000/svg" height="18">
+                    <line x1="0" y1="9" x2="195" y2="9" stroke="rgba(184,147,74,0.2)" stroke-width="0.8"/>
+                    <polygon points="208,1 218,9 208,17 198,9" fill="none" stroke="rgba(184,147,74,0.5)" stroke-width="1"/>
+                    <circle cx="250" cy="9" r="3.5" fill="rgba(184,147,74,0.75)"/>
+                    <polygon points="292,1 302,9 292,17 282,9" fill="none" stroke="rgba(184,147,74,0.5)" stroke-width="1"/>
+                    <line x1="305" y1="9" x2="500" y2="9" stroke="rgba(184,147,74,0.2)" stroke-width="0.8"/>
+                </svg>
+            </div>
+
+            <span class="footer-gem">✦ &nbsp; ✦ &nbsp; ✦</span>
+        </div>
+    </footer>
+
+    <!-- ═══ BORDE BASE ═══ -->
+    <div class="border-base"></div>
+
+</body>
+</html>
